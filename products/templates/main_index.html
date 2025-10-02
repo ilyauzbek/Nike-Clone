@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block title %}Главная — Nike Clone{% endblock %}
+
+{% block content %}
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Новая коллекция Nike Air</h1>
+        <p>Лёгкость, амортизация и стиль для тренировок и города. Открой для себя бестселлеры сезона.</p>
+        <div class="cta-row">
+          <a class="btn" href="{% url 'products:catalog' %}">Перейти в каталог</a>
+        </div>
+      </div>
+      <div>
+        <img class="hero-img" src="{% static 'images/Hero_Shoe.jpg' %}" alt="Nike Shoe"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular products -->
+<section class="section container">
+  <h2>Популярные Товары</h2>
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card">
+        <div class="product-image">
+          <img src="{{ product.main_foto.url }}" alt="{{ product.product_name }}">
+        </div>
+        <div class="product-content">
+          <h3>{{ product.product_name }}</h3>
+          <p class="price">{{ product.price }} Сумм</p>
+          <div class="actions">
+            <a class="btn-primary" href="{% url 'products:product_detail' product.id %}">Подробнее</a>
+            <a class="btn-outline" href="{% url 'products:add_to_basket' product.id %}">В корзину</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <p>Товаров пока нет 🙃</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

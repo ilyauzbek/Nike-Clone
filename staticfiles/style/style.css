@@ -1,0 +1,175 @@
+/* ========== ОБЩИЕ СТИЛИ ========== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #fafafa;
+    color: #111;
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s;
+}
+a:hover {
+    color: #ff3b3b;
+}
+
+/* ========== ХЭДЕР ========== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111;
+    padding: 15px 40px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+.nav-links li a {
+    color: white;
+    font-size: 16px;
+    position: relative;
+}
+.nav-links li a::after {
+    content: "";
+    display: block;
+    width: 0%;
+    height: 2px;
+    background: #ff3b3b;
+    transition: width 0.3s;
+    margin: 0 auto;
+}
+.nav-links li a:hover::after {
+    width: 100%;
+}
+.auth-buttons .btn {
+    margin-left: 15px;
+    padding: 8px 15px;
+    background: #ff3b3b;
+    color: white;
+    border-radius: 6px;
+    transition: background 0.3s, transform 0.2s;
+}
+.auth-buttons .btn:hover {
+    background: #ff5c5c;
+    transform: translateY(-2px);
+}
+
+/* ========== ГЕРОЙ (баннер) ========== */
+.hero {
+    background: url("https://via.placeholder.com/1400x500") center/cover no-repeat;
+    color: white;
+    text-align: center;
+    padding: 120px 20px;
+}
+.hero h1 {
+    font-size: 56px;
+    margin-bottom: 20px;
+    text-shadow: 0px 3px 8px rgba(0,0,0,0.4);
+}
+.hero p {
+    font-size: 20px;
+    margin-bottom: 25px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.btn-main {
+    padding: 14px 30px;
+    background: #ff3b3b;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s;
+}
+.btn-main:hover {
+    background: #ff5c5c;
+    transform: scale(1.05);
+}
+
+/* ========== КАТАЛОГ / ТОВАРЫ ========== */
+.products, .catalog {
+    padding: 60px 40px;
+    text-align: center;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 35px;
+    margin-top: 40px;
+}
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.product-card img {
+    width: 100%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0;
+    color: #ff3b3b;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.btn.outline {
+    border: 2px solid #ff3b3b;
+    color: #ff3b3b;
+    background: transparent;
+}
+.btn.outline:hover {
+    background: #ff3b3b;
+    color: #fff;
+}
+.btn.fill {
+    background: #ff3b3b;
+    color: #fff;
+}
+.btn.fill:hover {
+    background: #ff5c5c;
+}
+
+/* ========== ФУТЕР ========== */
+.footer {
+    background: #111;
+    color: #bbb;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+    font-size: 14px;
+}
+.footer a {
+    color: #ff3b3b;
+}

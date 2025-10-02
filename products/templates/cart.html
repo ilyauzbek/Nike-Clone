@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Моя корзина{% endblock %}
+
+{% block content %}
+<div class="container basket-page">
+    <h2>🛒 Моя корзина</h2>
+
+    {% if basket_items %}
+    <table class="basket-table">
+        <thead>
+        <tr>
+            <th>Товар</th>
+            <th>Размер</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in basket_items %}
+        <tr>
+            <td>
+                <img src="{{ item.main_foto.url }}" alt="{{ item.product_name }}" width="60">
+                {{ item.product_name }}
+            </td>
+            <td>{{ item.size }}</td>
+            <td>{{ item.price }} Сумм</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.sum }} Сумм</td>
+            <td>
+                <form method="post" action="{% url 'products:remove_from_basket' item.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-outline">−</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="basket-summary">
+        <p><strong>Всего товаров:</strong> {{ total_quantity }}</p>
+        <p><strong>Общая сумма:</strong> {{ total_price }} Сумм</p>
+        <a href="#" class="btn-primary">Оформить заказ</a>
+    </div>
+    {% else %}
+    <p>Ваша корзина пуста 😔</p>
+    <a href="{% url 'products:catalog' %}" class="btn-primary">Перейти в каталог</a>
+    {% endif %}
+</div>
+{% endblock %}

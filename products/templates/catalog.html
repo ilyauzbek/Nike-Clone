@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<section class="section container">
+    <h2>Каталог</h2>
+    <p>Ознакомтесь с огромным осартиментом товаров.<br>
+        Выбирайте из огромной коллекции и качественных вещей</p>
+
+    <form method="get" class="category-filter">
+        <label for="category">Категория:</label>
+        <select name="category" id="category" onchange="this.form.submit()">
+            <option value="">Все</option>
+            {% for cat in categories %}
+            <option value="{{ cat.id }}"
+                    {% if cat.id == current_category %}selected{% endif %}>
+                {{ cat.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </form>
+
+
+    <div class="grid">
+        {% for product in products %}
+        <article class="card" style="">
+            <img src="{{ product.main_foto.url }}" alt="{{ product.product_name }}">
+            <h3>{{ product.product_name }}</h3>
+            <p class="price">{{ product.price }} сум</p>
+            <div class="actions">
+                <a class="btn" href="{% url 'products:product_detail' product.id %}">Подробнее</a>
+                <a class="btn outline" href="{% url 'products:add_to_basket' product.id %}">В корзину</a>
+            </div>
+        </article>
+        {% empty %}
+        <p>Товаров пока нет 🙃</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

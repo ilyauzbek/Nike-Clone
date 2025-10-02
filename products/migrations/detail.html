@@ -1,0 +1,25 @@
+<h2>{{ category.name }}</h2>
+
+{% if subcategories %}
+  <h3>Подкатегории</h3>
+  <ul>
+    {% for sub in subcategories %}
+      <li><a href="{% url 'category_detail' sub.pk %}">{{ sub.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% if products %}
+  <h3>Товары</h3>
+  <div class="grid">
+    {% for p in products %}
+      <div class="card">
+        <img src="{{ p.main_foto.url }}" alt="{{ p.product_name }}">
+        <h4>{{ p.product_name }}</h4>
+        <p>{{ p.price }} ₽</p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Товаров пока нет.</p>
+{% endif %}

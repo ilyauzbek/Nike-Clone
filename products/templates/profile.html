@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Профиль | {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="container profile">
+  <h2>👤 Профиль {{ user.username }}</h2>
+
+  <div class="profile-info">
+    <p><strong>Имя пользователя:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><a href="{% url 'products:logout' %}" class="btn outline">Выйти</a></p>
+  </div>
+
+  <hr>
+
+  <h3>💖 Избранное</h3>
+  {% if favorites %}
+    <ul>
+      {% for product in favorites %}
+        <li>
+          <a href="{% url 'products:product_detail' product.id %}">{{ product.product_name }}</a>
+          ({{ product.price }} сум)
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Нет избранных товаров.</p>
+  {% endif %}
+
+  <hr>
+
+  <h3>🛒 Корзина</h3>
+  {% if basket_items %}
+    <ul>
+      {% for item in basket_items %}
+        <li>
+          {{ item.product_name }} — {{ item.quantity }} шт.
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Корзина пуста.</p>
+  {% endif %}
+</div>
+{% endblock %}

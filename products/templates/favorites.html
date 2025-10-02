@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Избранное{% endblock %}
+
+{% block content %}
+<section class="favorites container">
+  <h2 class="favorites-title">💖 Мои избранные товары</h2>
+
+  {% if products %}
+    <div class="favorites-grid">
+      {% for product in products %}
+        <article class="favorite-card">
+          <div class="favorite-image">
+            <img src="{{ product.main_foto.url }}" alt="{{ product.product_name }}">
+          </div>
+          <div class="favorite-content">
+            <h3 class="favorite-name">{{ product.product_name }}</h3>
+            <p class="favorite-category">{{ product.category }}</p>
+            <p class="favorite-price">{{ product.price }} ₽</p>
+            <div class="favorite-actions">
+              <a href="{% url 'products:product_detail' product.id %}" class="btn-primary">Подробнее</a>
+              <a href="{% url 'products:toggle_favorite'    product.id %}" class="btn-outline">Убрать</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="favorites-empty">
+      <p>Пока ничего нет ❤️</p>
+      <a href="{% url 'products:catalog' %}" class="btn-primary">Перейти в каталог</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
